@@ -34,7 +34,7 @@ Without the #15971 backport a BMI270 with `ENABLE_BMI270_ALIGN_AS_ICM` on 2026.6
 | PIO UART1 | | peripheral connector, RX shared with ESC telemetry |
 | Analog OSD | FB OSD on PIO2 | FB OSD on PIO2 |
 | LED strip | PIO1, inverted (N-FET level shifter) | PIO1 |
-| PINIO1 | 10 V VTX rail, on at boot, mode USER1 "AIR UNIT OFF" | PINIO1 | 10 V VTX rail, on at boot, mode USER1 "AIR UNIT OFF" |
+| PINIO1 | 10 V VTX rail, on at boot, mode USER1 "AIR UNIT OFF" | 10 V VTX rail, on at boot, mode USER1 "AIR UNIT OFF" |
 | VBAT scale | 110 (100k/10k) | 110 (100k/10k) |
 | Current scale | 200 (OpenESC 20x20) | 100 (OpenESC 30x30) |
 | DShot telemetry | on | on |
