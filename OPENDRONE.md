@@ -6,7 +6,7 @@ The Betaflight firmware for the OpenFC Lite (30x30, RP2354B) and OpenFC Lite Min
 
 | What | Where |
 | --- | --- |
-| Board targets (`config.h`, `config.mk`, `pico_flash_mem.ld`) | [OpenDrone-hw/betaflight-config](https://github.com/OpenDrone-hw/betaflight-config), branch `opendrone/openfc-targets`, folder `configs/OPDR/` |
+| Board targets (`config.h`, `config.mk`, `pico_flash_mem.ld`) | [OpenDrone-hw/betaflight-config](https://github.com/OpenDrone-hw/betaflight-config), branch `odro-openfc-lite`, folder `configs/ODRO/`; upstream PR [betaflight/config#1284](https://github.com/betaflight/config/pull/1284) |
 | Firmware source | This repository, branch `opendrone/2026.6` |
 | Schematics, pin maps | [OpenFC-Lite](https://github.com/OpenDrone-hw/OpenFC-Lite), [OpenFC-Lite-Mini](https://github.com/OpenDrone-hw/OpenFC-Lite-Mini) |
 
@@ -23,8 +23,8 @@ Without the #15971 backport a BMI270 with `ENABLE_BMI270_ALIGN_AS_ICM` on 2026.6
 
 | | OpenFC Lite Mini | OpenFC Lite |
 | --- | --- | --- |
-| Board name | `OPENFC_LITE_MINI_RP2350A` | `OPENFC_LITE_RP2350B` |
-| Manufacturer ID | `OPDR` | `OPDR` |
+| Board name | `OPENFC_LITE_MINI` | `OPENFC_LITE` |
+| Manufacturer ID | `ODRO` | `ODRO` |
 | Flash | 2 MB in package | 2 MB in package |
 | Gyro | BMI270, ICM-42688-P second source | BMI270, ICM-42688-P second source, CLKIN |
 | `GYRO_1_ALIGN` | `CW180_DEG` | `CW90_DEG` |
@@ -49,8 +49,8 @@ Choices made on purpose:
 ## Build
 
 ```sh
-make CONFIG=OPENFC_LITE_MINI_RP2350A CONFIG_DIR=<betaflight-config checkout> OPTIONS="USE_MAG USE_BARO"
-make CONFIG=OPENFC_LITE_RP2350B      CONFIG_DIR=<betaflight-config checkout> OPTIONS="USE_MAG USE_BARO"
+make CONFIG=OPENFC_LITE_MINI CONFIG_DIR=<betaflight-config checkout> OPTIONS="USE_MAG USE_BARO"
+make CONFIG=OPENFC_LITE      CONFIG_DIR=<betaflight-config checkout> OPTIONS="USE_MAG USE_BARO"
 ```
 
 Arm GCC 13.3 (`make arm_sdk_install`); a newer system GCC fails.
@@ -76,7 +76,7 @@ Two complete builds: a 3 inch on the OpenFC Lite Mini rev3.3 and a 5 inch on the
 | Beeper pad | not tested, no buzzer fitted |
 | SD card blackbox | not tested, no card fitted |
 
-## Difference to betaflight/config #1281 (ODRO)
+## Difference to betaflight/config #1281
 
 | #1281 | Effect | Here |
 | --- | --- | --- |
@@ -89,4 +89,4 @@ Two complete builds: a 3 inch on the OpenFC Lite Mini rev3.3 and a 5 inch on the
 | `GPS_UART` on PIO UART0 | on the Lite that is the receiver connector | no GPS default |
 | ICM-42688-P drivers missing | second-source gyro not detected | included |
 | Lite file says "OpenFC-Lite-Mini Rev 2: 20x20" and links incutec-hw | wrong board in the header | corrected |
-| `ODRO` | duplicate manufacturer ID next to #1242 | `OPDR`, in `Manufacturers.md` |
+| `ODRO` not in `Manufacturers.md` | target not accepted | `ODRO` added |
