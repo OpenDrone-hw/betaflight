@@ -26,7 +26,7 @@ Without the #15971 backport a BMI270 with `ENABLE_BMI270_ALIGN_AS_ICM` on 2026.6
 | Board name | `OPENFC_LITE_MINI` | `OPENFC_LITE` |
 | Manufacturer ID | `ODRO` | `ODRO` |
 | Flash | 2 MB in package | 2 MB in package |
-| Gyro | BMI270, ICM-42688-P second source | BMI270, ICM-42688-P second source, CLKIN |
+| Gyro | BMI270 fitted, ICM-42688-P footprint | BMI270 fitted, ICM-42688-P footprint, CLKIN |
 | `GYRO_1_ALIGN` | `CW180_DEG` | `CW90_DEG` |
 | UART0 | digital VTX, MSP DisplayPort | digital VTX, MSP DisplayPort |
 | UART1 | receiver, CRSF | receiver, CRSF |
@@ -34,7 +34,7 @@ Without the #15971 backport a BMI270 with `ENABLE_BMI270_ALIGN_AS_ICM` on 2026.6
 | PIO UART1 | | peripheral connector, RX shared with ESC telemetry |
 | Analog OSD | FB OSD on PIO2 | FB OSD on PIO2 |
 | LED strip | PIO1, inverted (N-FET level shifter) | PIO1 |
-| PINIO1 | 10 V VTX rail, on at boot, mode USER1 "AIR UNIT OFF" | 10 V VTX rail, on at boot, mode USER1 "AIR UNIT OFF" |
+| PINIO1 | 10 V VTX rail, on at boot, mode USER1 turns it off | same |
 | VBAT scale | 110 (100k/10k) | 110 (100k/10k) |
 | Current scale | 200 (OpenESC 20x20) | 100 (OpenESC 30x30) |
 | DShot telemetry | on | on |
@@ -63,11 +63,11 @@ Two complete builds: a 3 inch on the OpenFC Lite Mini rev3.3 and a 5 inch on the
 
 | Check | Result |
 | --- | --- |
-| Every pin in the target against the KiCad netlist | Mini 27/27, Lite 32/32 |
+| Every pin in the target against the KiCad netlist | Mini 30/30, Lite 35/35 |
 | Board orientation in the Setup tab, default alignment | correct |
 | CRSF receiver on UART1, link and telemetry | works |
 | O4 OSD over MSP DisplayPort | works (only warnings show until OSD elements are enabled) |
-| AIR UNIT OFF on a switch cuts and restores the VTX rail | works |
+| USER1 on a switch cuts and restores the VTX rail | works |
 | Status LED | works |
 | Motor order, props in, bidirectional DShot | correct, 0 % invalid RPM telemetry |
 | VBAT reading | plausible against the bench supply (supply not calibrated) |
@@ -84,7 +84,7 @@ Two complete builds: a 3 inch on the OpenFC Lite Mini rev3.3 and a 5 inch on the
 | LED strip on the default PIO2 | FB OSD program no longer fits, analog OSD blank | `PIO_LEDSTRIP_INDEX 1` |
 | No `config.mk` / linker file | flash size and boot stage 2 not set for the 2 MB in-package flash | 2 MB set |
 | No `BEEPER_INVERTED`, `LED0_INVERTED`, LED strip inversion | beeper and status LED drive with the wrong polarity on these boards | set |
-| No `PINIO1_BOX` | no AIR UNIT OFF mode | USER1 |
+| No `PINIO1_BOX` | no mode to switch the VTX rail | USER1 |
 | No current scale, no DShot telemetry default | wrong current, no RPM filter out of the box | set |
 | `GPS_UART` on PIO UART0 | on the Lite that is the receiver connector | no GPS default |
 | ICM-42688-P drivers missing | second-source gyro not detected | included |
