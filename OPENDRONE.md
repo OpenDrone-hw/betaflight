@@ -43,6 +43,7 @@ Choices made on purpose:
 
 - **OSD defaults to MSP DisplayPort on UART0.** The kits ship with a DJI O4. Analog users select FB OSD in the OSD tab.
 - **LED strip on PIO1.** On PIO2 it shares the PIO with the FB OSD, whose program then no longer fits and the OSD stays blank.
+- **PIO budget on the OpenFC Lite.** PIO0 DShot, PIO1 both PIO UARTs (TX3/RX3; TX4/RX4 with ESC telemetry on RX4) plus the LED strip, PIO2 the FB OSD. With #15901 receive-only ESC telemetry takes one state machine, so GPS on PIOUART0 + ESC telemetry + LED strip fit; both PIO UARTs fully used plus the LED strip do not.
 - **`DEFAULT_VOLTAGE_METER_SCALE 110` is set explicitly.** The PICO platform default is 100, not the 110 of the other platforms.
 - **Modes, rates, beacon and port roles beyond the defaults go in a Betaflight preset, not in the target**, per Betaflight's target guidance.
 
@@ -56,6 +57,34 @@ make CONFIG=OPENFC_LITE      CONFIG_DIR=<betaflight-config checkout> OPTIONS="US
 Arm GCC 13.3 (`make arm_sdk_install`); a newer system GCC fails.
 
 The build options stay `USE_MAG USE_BARO`. Betaflight resets every setting when a new firmware has a settings group the saved config lacks, so changing the options between releases wipes users' setups. Always `diff all` before flashing.
+
+### The images on opendrone.be
+
+**OpenFC Lite**, for rev3.3 and rev3.4. Check out [betaflight `d6939ca`](https://github.com/OpenDrone-hw/betaflight/tree/d6939ca84d12bfe4b0f56fbb3495af1af1c97d0f)
+and [betaflight-config `3b9d568`](https://github.com/OpenDrone-hw/betaflight-config/tree/3b9d568418e1f9f9987ab29de2426f628fd30091/configs/ODRO/OPENFC_LITE)
+side by side. The target uses `config.h`, `config.mk` and `pico_flash_mem.ld`.
+Start in a clean `betaflight/` tree with Arm GCC 13.3.Rel1
+and `picotool` 2.3.0 on your path. The submodule pins Pico SDK `ee68c78d`.
+
+```sh
+git submodule update --init --checkout --recursive -- lib/modules/pico-sdk
+SOURCE_DATE_EPOCH=1796315832 make \
+  CONFIG=OPENFC_LITE \
+  CONFIG_DIR=../betaflight-config \
+  OPTIONS="USE_MAG USE_BARO" \
+  PICOTOOL="$(command -v picotool)"
+```
+
+The timestamp reproduces the release build date. Compare the resulting
+`obj/betaflight_2026.6.3_RP2350B_OPENFC_LITE.uf2` with the [rev3.3 file](https://github.com/OpenDrone-hw/OpenFC-Lite/tree/main/firmware).
+
+**OpenFC Lite Mini**, for rev3.3 and rev3.4: betaflight [`f5f05a4`](https://github.com/OpenDrone-hw/betaflight/tree/f5f05a4fce)
+and betaflight-config [`673b338`](https://github.com/OpenDrone-hw/betaflight-config/tree/673b3380f1), target
+`OPENFC_LITE_MINI_RP2350A` (manufacturer `OPDR`). The build of the `ODRO` target above uses
+`CONFIG=OPENFC_LITE_MINI` and `SOURCE_DATE_EPOCH=1796315823`; that file is in the
+[archive](https://github.com/OpenDrone-hw/OpenFC-Lite-Mini/tree/main/firmware/archive) and did not go through board QC.
+
+The boards have different pin assignments. Use only the image for your board.
 
 ## Tested on hardware
 
