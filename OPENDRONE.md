@@ -6,7 +6,7 @@ The Betaflight firmware for the OpenFC Lite (30x30, RP2354B) and OpenFC Lite Min
 
 | What | Where |
 | --- | --- |
-| Board targets (`config.h`, `config.mk`, `pico_flash_mem.ld`) | [OpenDrone-hw/betaflight-config](https://github.com/OpenDrone-hw/betaflight-config), branch `odro-openfc-lite`, folder `configs/ODRO/`; upstream PR [betaflight/config#1284](https://github.com/betaflight/config/pull/1284) |
+| Board targets (`config.h`, `config.mk`, `pico_flash_mem.ld`) | [OpenDrone-hw/betaflight-config](https://github.com/OpenDrone-hw/betaflight-config), branch `odro-openfc-lite`, folder `configs/ODRO/`; upstream in [betaflight/config](https://github.com/betaflight/config/tree/master/configs/ODRO) |
 | Firmware source | This repository, branch `opendrone/2026.6` |
 | Schematics, pin maps | [OpenFC-Lite](https://github.com/OpenDrone-hw/OpenFC-Lite), [OpenFC-Lite-Mini](https://github.com/OpenDrone-hw/OpenFC-Lite-Mini) |
 
@@ -104,18 +104,3 @@ Two complete builds: a 3 inch on the OpenFC Lite Mini rev3.3 and a 5 inch on the
 | Flight | both flew normally |
 | Beeper pad | not tested, no buzzer fitted |
 | SD card blackbox | not tested, no card fitted |
-
-## Difference to betaflight/config #1281
-
-| #1281 | Effect | Here |
-| --- | --- | --- |
-| No `ENABLE_BMI270_ALIGN_AS_ICM`, no `GYRO_1_ALIGN` | board orientation wrong by default | both set, verified |
-| LED strip on the default PIO2 | FB OSD program no longer fits, analog OSD blank | `PIO_LEDSTRIP_INDEX 1` |
-| No `config.mk` / linker file | flash size and boot stage 2 not set for the 2 MB in-package flash | 2 MB set |
-| No `BEEPER_INVERTED`, `LED0_INVERTED`, LED strip inversion | beeper and status LED drive with the wrong polarity on these boards | set |
-| No `PINIO1_BOX` | no mode to switch the VTX rail | USER1 |
-| No current scale, no DShot telemetry default | wrong current, no RPM filter out of the box | set |
-| `GPS_UART` on PIO UART0 | on the Lite that is the receiver connector | no GPS default |
-| ICM-42688-P drivers missing | second-source gyro not detected | included |
-| Lite file says "OpenFC-Lite-Mini Rev 2: 20x20" and links incutec-hw | wrong board in the header | corrected |
-| `ODRO` not in `Manufacturers.md` | target not accepted | `ODRO` added |
