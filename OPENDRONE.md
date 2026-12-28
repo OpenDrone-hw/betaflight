@@ -43,7 +43,7 @@ Choices made on purpose:
 
 - **OSD defaults to MSP DisplayPort on UART0.** The kits ship with a DJI O4. Analog users select FB OSD in the OSD tab.
 - **LED strip on PIO1.** On PIO2 it shares the PIO with the FB OSD, whose program then no longer fits and the OSD stays blank.
-- **PIO budget on the OpenFC Lite.** PIO0 DShot, PIO1 both PIO UARTs (TX3/RX3; TX4/RX4 with ESC telemetry on RX4) plus the LED strip, PIO2 the FB OSD. With #15901 receive-only ESC telemetry takes one state machine, so GPS on PIOUART0 + ESC telemetry + LED strip fit; both PIO UARTs fully used plus the LED strip do not.
+- **PIO budget on the OpenFC Lite.** PIO0 DShot, PIO1 both PIO UARTs (ESC telemetry on the RX of PIO UART1) plus the LED strip, PIO2 the FB OSD. With #15901 receive-only ESC telemetry takes one state machine, so GPS on PIO UART0 + ESC telemetry + LED strip fit; both PIO UARTs fully used plus the LED strip do not.
 - **`DEFAULT_VOLTAGE_METER_SCALE 110` is set explicitly.** The PICO platform default is 100, not the 110 of the other platforms.
 - **Modes, rates, beacon and port roles beyond the defaults go in a Betaflight preset, not in the target**, per Betaflight's target guidance.
 
